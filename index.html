@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pouls Citoyen — Sondages gratuits, indépendants & engagés</title>
+<meta name="description" content="Pouls Citoyen : l'agence de sondage moderne et gratuite qui prend le pouls de l'opinion sur les sujets politiques et de société qui comptent.">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pouls Citoyen">
+<meta property="og:title" content="757 communes hors-la-loi sur le logement social : et vous, qu'en pensez-vous ?">
+<meta property="og:description" content="Votez gratuitement au sondage de la semaine et donnez votre avis sur les sujets politiques qui font l'actualité.">
+<meta property="og:url" content="https://mellifluous-smakager-1ccd71.netlify.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="757 communes hors-la-loi sur le logement social : et vous, qu'en pensez-vous ?">
+<meta name="twitter:description" content="Votez gratuitement au sondage de la semaine et donnez votre avis sur les sujets politiques qui font l'actualité.">
+<style>
+  :root{
+    --bg:#0b0f19;
+    --bg-soft:#111627;
+    --card:#161c2e;
+    --border:#242b42;
+    --text:#f4f6fb;
+    --text-dim:#a6adc4;
+    --accent:#4f6bff;
+    --accent-2:#ff4f8b;
+    --accent-grad:linear-gradient(135deg,#4f6bff 0%,#9b4fff 50%,#ff4f8b 100%);
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+
+  /* NAV */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(11,15,25,0.75);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1120px;margin:0 auto;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-0.3px;}
+  .logo-dot{width:12px;height:12px;border-radius:50%;background:var(--accent-grad);box-shadow:0 0 16px #9b4fffaa;}
+  nav.links{display:flex;gap:28px;font-size:15px;color:var(--text-dim);}
+  nav.links a:hover{color:var(--text);}
+  .cta-small{
+    background:var(--accent-grad);color:#fff;padding:9px 18px;border-radius:999px;font-weight:600;font-size:14px;
+  }
+  .burger{display:none;background:none;border:none;color:var(--text);font-size:24px;cursor:pointer;}
+
+  /* HERO */
+  .hero{
+    position:relative;padding:96px 24px 80px;text-align:center;overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:-200px;
+    background:radial-gradient(circle at 30% 20%, #4f6bff33, transparent 40%),
+               radial-gradient(circle at 75% 60%, #ff4f8b2e, transparent 45%);
+    z-index:-1;
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--card);border:1px solid var(--border);
+    padding:7px 16px;border-radius:999px;font-size:13px;color:var(--text-dim);margin-bottom:28px;
+  }
+  .badge .pulse{width:8px;height:8px;border-radius:50%;background:#4fffa0;box-shadow:0 0 8px #4fffa0;animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+  h1{
+    font-size:clamp(34px,6vw,62px);font-weight:800;letter-spacing:-1.5px;line-height:1.08;
+    background:linear-gradient(135deg,#fff 30%,#c9d0ff 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.sub{
+    max-width:620px;margin:22px auto 36px;color:var(--text-dim);font-size:18px;
+  }
+  .hero-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--accent-grad);color:#fff;padding:15px 30px;border-radius:12px;font-weight:700;font-size:15px;
+    box-shadow:0 8px 30px -8px #4f6bff80;transition:transform .15s ease;display:inline-block;
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{
+    border:1px solid var(--border);color:var(--text);padding:15px 30px;border-radius:12px;font-weight:600;font-size:15px;
+    background:var(--card);transition:border-color .15s ease;display:inline-block;
+  }
+  .btn-ghost:hover{border-color:var(--accent);}
+
+  .stats{display:flex;justify-content:center;gap:48px;margin-top:64px;flex-wrap:wrap;}
+  .stat b{display:block;font-size:30px;font-weight:800;}
+  .stat span{color:var(--text-dim);font-size:13px;text-transform:uppercase;letter-spacing:.08em;}
+
+  /* SECTION GENERIC */
+  section{padding:88px 24px;}
+  .eyebrow{color:var(--accent);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;}
+  h2{font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:-1px;margin-bottom:16px;}
+  .section-head{max-width:620px;margin:0 auto 56px;text-align:center;}
+  .section-head p{color:var(--text-dim);font-size:16px;}
+
+  /* SONDAGE DU MOMENT */
+  .poll-card{
+    max-width:720px;margin:0 auto;background:var(--card);border:1px solid var(--border);
+    border-radius:var(--radius);padding:40px;
+  }
+  .poll-topic-tag{
+    display:inline-block;background:#ff4f8b22;color:#ff8fb5;font-size:12px;font-weight:700;
+    padding:5px 12px;border-radius:999px;margin-bottom:16px;text-transform:uppercase;letter-spacing:.05em;
+  }
+  .poll-question{font-size:22px;font-weight:700;margin-bottom:28px;line-height:1.3;}
+  .poll-option{
+    display:block;width:100%;text-align:left;background:var(--bg-soft);border:1px solid var(--border);
+    color:var(--text);padding:16px 18px;border-radius:10px;margin-bottom:12px;cursor:pointer;
+    font-size:15px;font-weight:600;position:relative;overflow:hidden;transition:border-color .15s ease;
+  }
+  .poll-option:hover{border-color:var(--accent);}
+  .poll-option .fill{
+    position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#4f6bff44,#9b4fff33);
+    width:0%;transition:width .6s ease;z-index:0;
+  }
+  .poll-option .label,.poll-option .pct{position:relative;z-index:1;}
+  .poll-option .row{display:flex;justify-content:space-between;}
+  .poll-meta{display:flex;justify-content:space-between;align-items:center;margin-top:20px;color:var(--text-dim);font-size:13px;}
+  .poll-share{display:flex;gap:10px;}
+  .poll-share a{
+    width:36px;height:36px;border-radius:50%;background:var(--bg-soft);border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;font-size:15px;
+  }
+  .poll-share a:hover{border-color:var(--accent);}
+  .poll-disabled{opacity:.55;pointer-events:none;}
+
+  /* VALEURS */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .value-card{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:30px;
+  }
+  .value-card .icon{font-size:26px;margin-bottom:16px;}
+  .value-card h3{font-size:17px;margin-bottom:8px;font-weight:700;}
+  .value-card p{color:var(--text-dim);font-size:14.5px;}
+
+  /* NEWSLETTER */
+  .cta-band{
+    background:var(--card);border:1px solid var(--border);border-radius:24px;
+    padding:56px 40px;text-align:center;max-width:860px;margin:0 auto;
+    background-image:radial-gradient(circle at 20% 0%, #4f6bff22, transparent 50%);
+  }
+  .cta-band h2{margin-bottom:10px;}
+  .cta-band p{color:var(--text-dim);margin-bottom:28px;max-width:480px;margin-left:auto;margin-right:auto;}
+  form.subscribe{display:flex;gap:10px;max-width:420px;margin:0 auto;flex-wrap:wrap;justify-content:center;}
+  form.subscribe input[type=email]{
+    flex:1;min-width:220px;background:var(--bg-soft);border:1px solid var(--border);color:var(--text);
+    padding:14px 16px;border-radius:10px;font-size:15px;
+  }
+  form.subscribe button{
+    background:var(--accent-grad);color:#fff;border:none;padding:14px 24px;border-radius:10px;font-weight:700;cursor:pointer;font-size:15px;
+  }
+  .form-note{font-size:12.5px;color:var(--text-dim);margin-top:14px;}
+  .ok-msg{display:none;color:#4fffa0;font-weight:600;margin-top:16px;}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--border);padding:40px 24px;color:var(--text-dim);font-size:13.5px;}
+  .footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;max-width:1120px;margin:0 auto;}
+  .footer-links{display:flex;gap:20px;}
+
+  @media (max-width:760px){
+    nav.links{display:none;}
+    .grid3{grid-template-columns:1fr;}
+    .cta-small{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="logo"><span class="logo-dot"></span>Pouls Citoyen</div>
+    <nav class="links">
+      <a href="#sondage">Sondage du moment</a>
+      <a href="#formats">Nos sondages</a>
+      <a href="#mission">Notre mission</a>
+      <a href="#soutenir">Nous soutenir</a>
+    </nav>
+    <a class="cta-small" href="#sondage">Voter gratuitement</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="badge"><span class="pulse"></span> Sondages gratuits & 100% ouverts au public</span>
+    <h1>On prend le pouls de l'opinion,<br>sujet brûlant après sujet brûlant.</h1>
+    <p class="sub">Pouls Citoyen est une jeune agence de sondage indépendante et engagée. Notre terrain de jeu : la politique, mais aussi les grands sujets de société qui font débat. Notre mission : capter l'opinion publique sur le sujet du moment, la rendre lisible pour tous, et donner une voix à chacun — gratuitement, pour l'instant.</p>
+    <div class="hero-ctas">
+      <a href="#sondage" class="btn-primary">Participer au sondage gratuit</a>
+      <a href="#mission" class="btn-ghost">Découvrir notre mission</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statVotes">0</b><span>Votes collectés</span></div>
+      <div class="stat"><b>100%</b><span>Gratuit pour l'instant</span></div>
+      <div class="stat"><b>24h/24</b><span>Sujet d'actualité suivi</span></div>
+    </div>
+    <div style="margin-top:28px;font-size:13.5px;color:var(--text-dim);">
+      On compte sur vous pour le bouche-à-oreille — partagez à 3 personnes :
+      <span class="poll-share" style="display:inline-flex;vertical-align:middle;margin-left:8px;">
+        <a href="#" title="Partager sur X" onclick="shareOn('x');return false;">𝕏</a>
+        <a href="#" title="Partager sur Facebook" onclick="shareOn('fb');return false;">f</a>
+        <a href="#" title="Partager sur WhatsApp" onclick="shareOn('wa');return false;">w</a>
+      </span>
+    </div>
+  </div>
+</section>
+
+<section id="sondage">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Sondage de la semaine</div>
+      <h2>Le sujet qui fait parler en ce moment</h2>
+      <p>Un sondage gratuit, mis à jour régulièrement selon l'actualité. Votez, partagez, et aidez-nous à faire connaître Pouls Citoyen partout.</p>
+    </div>
+
+    <div class="poll-card">
+      <span class="poll-topic-tag">Sujet du moment — logement social</span>
+      <div class="poll-question" id="pollQuestion">757 communes n'ont pas atteint leurs objectifs de logements sociaux : le manque de logements sociaux est-il selon vous un problème prioritaire ?</div>
+      <div id="pollOptions">
+        <button class="poll-option" data-key="urgent">
+          <span class="fill"></span>
+          <span class="row"><span class="label">Oui, c'est urgent</span><span class="pct"></span></span>
+        </button>
+        <button class="poll-option" data-key="important">
+          <span class="fill"></span>
+          <span class="row"><span class="label">Important, mais pas en premier</span><span class="pct"></span></span>
+        </button>
+        <button class="poll-option" data-key="pas_vraiment">
+          <span class="fill"></span>
+          <span class="row"><span class="label">Pas vraiment</span><span class="pct"></span></span>
+        </button>
+      </div>
+      <div class="poll-meta">
+        <span id="pollCount">0 vote</span>
+        <div class="poll-share">
+          <a href="#" title="Partager sur X" onclick="shareOn('x');return false;">𝕏</a>
+          <a href="#" title="Partager sur Facebook" onclick="shareOn('fb');return false;">f</a>
+          <a href="#" title="Partager sur WhatsApp" onclick="shareOn('wa');return false;">w</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formats">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Notre expertise</div>
+      <h2>Plusieurs formats, une seule exigence : la clarté</h2>
+      <p>On adapte le type de sondage au sujet et au moment, pour capter l'opinion le plus justement possible — politique, société, économie ou actualité chaude.</p>
+    </div>
+    <div class="grid3">
+      <div class="value-card">
+        <div class="icon">⚡</div>
+        <h3>Sondage flash</h3>
+        <p>Une question, trois choix, résultats en direct. Pensé pour les réseaux sociaux et le sujet qui explose dans la journée.</p>
+      </div>
+      <div class="value-card">
+        <div class="icon">📊</div>
+        <h3>Baromètre régulier</h3>
+        <p>Un même indicateur suivi dans la durée (confiance, popularité, adhésion à une mesure) pour observer une tendance plutôt qu'un instantané.</p>
+      </div>
+      <div class="value-card">
+        <div class="icon">🔎</div>
+        <h3>Enquête approfondie</h3>
+        <p>Questions multiples, croisements par profil (âge, région, sensibilité) — pour les sujets qui méritent plus qu'un simple oui/non.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mission">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Notre mission</div>
+      <h2>Se faire connaître. Rester à l'écoute. Toucher tout le monde.</h2>
+      <p>On démarre gratuitement et en toute indépendance, pour construire la confiance du public avant de proposer des études plus poussées pour les médias, partis et institutions. On vise un public politiquement engagé, sans jamais pousser nous-mêmes un parti ou un candidat : nos avis restent généraux et nos sondages restent ouverts à tous les bords.</p>
+    </div>
+    <div class="grid3">
+      <div class="value-card">
+        <div class="icon">⚡</div>
+        <h3>Réactivité</h3>
+        <p>On suit le sujet qui fait l'actualité, en continu, pour proposer un sondage toujours dans le vif du débat.</p>
+      </div>
+      <div class="value-card">
+        <div class="icon">🌍</div>
+        <h3>Accessibilité</h3>
+        <p>Gratuit, ouvert à tous, partageable en un clic — l'objectif est de toucher le public partout où il se trouve.</p>
+      </div>
+      <div class="value-card">
+        <div class="icon">🤝</div>
+        <h3>Indépendance</h3>
+        <p>Pas de parti pris affiché. On construit notre crédibilité sondage après sondage, pour mériter la confiance des grands comptes demain.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="soutenir">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Parrainage & dons</div>
+      <h2>Aidez-nous à rester gratuits et indépendants</h2>
+      <p>Pouls Citoyen reste 100% gratuit pour le public. Pour couvrir nos frais et grandir, on compte sur les dons et sur des sponsors qui croient à l'écoute citoyenne.</p>
+    </div>
+    <div class="grid3">
+      <div class="value-card">
+        <div class="icon">💜</div>
+        <h3>Faire un don</h3>
+        <p>Un don ponctuel via PayPal, pour soutenir un sondage gratuit et indépendant.</p>
+        <div style="margin-top:18px;">
+          <a href="#" id="paypalDonateLink" class="btn-primary" style="padding:11px 22px;font-size:14px;">Faire un don via PayPal</a>
+        </div>
+        <p class="form-note" id="paypalPending">Lien PayPal à venir — en attente de l'adresse fournie par l'agence.</p>
+      </div>
+      <div class="value-card">
+        <div class="icon">🏷️</div>
+        <h3>Devenir sponsor</h3>
+        <p>Votre logo visible sur le site et sur nos sondages partagés, en échange d'un soutien régulier. Idéal pour toucher un public politiquement engagé.</p>
+        <div style="margin-top:18px;">
+          <a href="#newsletter" class="btn-ghost" style="padding:11px 22px;font-size:14px;">Nous contacter</a>
+        </div>
+      </div>
+      <div class="value-card">
+        <div class="icon">🔁</div>
+        <h3>Parrainage</h3>
+        <p>Parrainez un sondage thématique (votre sujet, notre méthodologie) et soyez cité comme partenaire auprès de notre communauté.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="newsletter">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>Ne manquez aucun sondage</h2>
+      <p>Laissez votre email pour être informé dès qu'un nouveau sondage est en ligne.</p>
+      <form class="subscribe" id="subscribeForm">
+        <input type="email" required placeholder="votre@email.com" id="emailInput">
+        <button type="submit">Je m'inscris</button>
+      </form>
+      <div class="ok-msg" id="okMsg">Merci ! Vous êtes bien inscrit(e). 🎉</div>
+      <p class="form-note">Service entièrement gratuit pour le moment. Aucun spam, promis.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>© <span id="year"></span> Pouls Citoyen — Agence de sondage indépendante</div>
+    <div class="footer-links">
+      <a href="#sondage">Sondage</a>
+      <a href="#mission">Mission</a>
+      <a href="#soutenir">Nous soutenir</a>
+      <a href="#newsletter">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// --- Sondage interactif (stocké localement pour l'instant, le temps de brancher un vrai backend) ---
+const STORAGE_KEY = 'poulscitoyen_sondage_logement';
+function loadVotes(){
+  try{
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {urgent:0, important:0, pas_vraiment:0, voted:false};
+  }catch(e){ return {urgent:0, important:0, pas_vraiment:0, voted:false}; }
+}
+function saveVotes(v){ localStorage.setItem(STORAGE_KEY, JSON.stringify(v)); }
+
+function renderVotes(){
+  const v = loadVotes();
+  const total = v.urgent + v.important + v.pas_vraiment;
+  document.querySelectorAll('.poll-option').forEach(btn=>{
+    const key = btn.dataset.key;
+    const count = v[key] || 0;
+    const pct = total ? Math.round((count/total)*100) : 0;
+    btn.querySelector('.fill').style.width = pct + '%';
+    btn.querySelector('.pct').textContent = total ? pct + '%' : '';
+  });
+  document.getElementById('pollCount').textContent = total + (total === 1 ? ' vote' : ' votes');
+  document.getElementById('statVotes').textContent = total;
+  if(v.voted){
+    document.getElementById('pollOptions').classList.add('poll-disabled');
+  }
+}
+
+document.querySelectorAll('.poll-option').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const v = loadVotes();
+    if(v.voted) return;
+    const key = btn.dataset.key;
+    v[key] = (v[key]||0) + 1;
+    v.voted = true;
+    saveVotes(v);
+    renderVotes();
+  });
+});
+renderVotes();
+
+// --- Partage social ---
+function shareOn(network){
+  const url = encodeURIComponent(window.location.href);
+  const text = encodeURIComponent("Je viens de voter au sondage de Pouls Citoyen, l'agence de sondage gratuite et indépendante. Votez vous aussi !");
+  let shareUrl = '';
+  if(network === 'x') shareUrl = `https://twitter.com/intent/tweet?text=${text}&url=${url}`;
+  if(network === 'fb') shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+  if(network === 'wa') shareUrl = `https://wa.me/?text=${text}%20${url}`;
+  window.open(shareUrl, '_blank', 'noopener,noreferrer');
+}
+
+// --- Newsletter (capture locale en attendant un service d'emailing) ---
+document.getElementById('subscribeForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const email = document.getElementById('emailInput').value;
+  try{
+    const list = JSON.parse(localStorage.getItem('poulscitoyen_emails') || '[]');
+    list.push({email, date: new Date().toISOString()});
+    localStorage.setItem('poulscitoyen_emails', JSON.stringify(list));
+  }catch(e){}
+  document.getElementById('okMsg').style.display = 'block';
+  this.reset();
+});
+
+// --- Don PayPal : lien en attente de l'adresse PayPal fournie par l'agence ---
+document.getElementById('paypalDonateLink').addEventListener('click', function(e){
+  e.preventDefault();
+  alert("Le lien de don PayPal n'est pas encore configuré. Ajoutez votre lien PayPal.me ou bouton PayPal ici dès qu'il est disponible.");
+});
+</script>
+
+</body>
+</html>
